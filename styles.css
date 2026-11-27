@@ -309,3 +309,38 @@ body{
 .v-note{ margin:10px 0 0; font-size:14px; color:var(--ink-soft); }
 .card-footer{ gap:10px; }
 .v-mistakes{ margin:6px 0 0; padding-left:20px; font-size:14px; line-height:1.6; color:var(--ink); }
+
+
+/* ---------- Настройки ---------- */
+.modal-box.wide{ max-width:420px; max-height:90vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.settings-section{ padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid var(--line); }
+.settings-email{ margin:0 0 12px; font-size:14px; font-weight:600; color:var(--ink); word-break:break-all; }
+.settings-msg{ margin:8px 0 0; font-size:13px; min-height:16px; color:var(--ink-soft); }
+.settings-msg.ok{ color:var(--good); }
+.settings-msg.err{ color:var(--bad); }
+.btn-block{ flex:none; width:100%; }
+.btn-danger{ border-color:var(--bad); color:var(--bad); }
+.btn-danger:hover{ border-color:var(--bad); background:var(--bad-soft); }
+.btn-danger-solid{ background:var(--bad); color:#fff; }
+
+/* ---------- Тур по сайту ---------- */
+.tour-layer{ position:fixed; inset:0; z-index:100; }
+.tour-layer.no-target{ background:rgba(20,18,26,0.62); }
+.tour-layer.no-target .tour-spot{ display:none; }
+.tour-spot{
+  position:fixed; border-radius:12px; border:2px solid var(--accent);
+  box-shadow:0 0 0 9999px rgba(20,18,26,0.62);
+  pointer-events:none; transition:left .25s ease, top .25s ease, width .25s ease, height .25s ease;
+}
+.tour-card{
+  position:fixed; box-sizing:border-box; width:min(340px, calc(100vw - 24px));
+  background:var(--paper-raised); color:var(--ink); border:1px solid var(--line);
+  border-radius:14px; padding:18px 18px 14px; box-shadow:0 12px 32px var(--shadow);
+}
+.tour-step{ font-size:12px; color:var(--ink-soft); font-weight:600; letter-spacing:.04em; margin-bottom:6px; }
+.tour-title{ font-family:var(--font-display); font-weight:600; font-size:19px; margin:0 0 8px; }
+.tour-text{ font-size:14px; line-height:1.55; color:var(--ink-soft); margin:0 0 16px; }
+.tour-actions{ display:flex; align-items:center; gap:8px; }
+.tour-spacer{ flex:1; }
+.tour-btn{ flex:none; padding:10px 16px; }
+.tour-skip{ background:none; border:none; padding:6px 2px; font-family:var(--font-body); font-size:13px; color:var(--ink-soft); cursor:pointer; text-decoration:underline; }

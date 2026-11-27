@@ -13,11 +13,13 @@
     <div id="authGuestControls" class="auth-controls">
       <button class="auth-btn" id="openLoginBtn">Войти</button>
       <button class="auth-btn primary" id="openRegisterBtn">Регистрация</button>
+      <button class="theme-toggle-btn" id="openSettingsBtn" title="Настройки">⚙️</button>
       <button class="theme-toggle-btn" id="themeToggleBtn" title="Переключить тему">🌓</button>
     </div>
     <div id="authUserControls" class="auth-controls hidden">
       <span class="auth-user"><span class="auth-user-email" id="authUserEmail"></span></span>
       <button class="auth-btn" id="logoutBtn">Выйти</button>
+      <button class="theme-toggle-btn" id="openSettingsBtnUser" title="Настройки">⚙️</button>
       <button class="theme-toggle-btn" id="themeToggleBtnUser" title="Переключить тему" onclick="document.getElementById('themeToggleBtn').click()">🌓</button>
     </div>
   </div>
@@ -161,6 +163,31 @@
             <span class="mc-best" id="bestVocabType"></span>
           </span>
           <span class="mc-count">34</span>
+        </button>
+      </div>
+    </div>
+
+    <h2 class="lesson-title">Базовые слова 2</h2>
+    <p class="lesson-sub">прилагательные-оценки — 17 слов</p>
+    <div class="mode-list">
+      <div class="mode-row">
+        <button class="mode-card" id="vocab2TestBtn">
+          <span class="mc-left">
+            <span class="mc-title">Тест на значение</span>
+            <span class="mc-sub">«Как будет скучный?» — выбери из 4 вариантов</span>
+            <span class="mc-best" id="bestVocab2Test"></span>
+          </span>
+          <span class="mc-count">17</span>
+        </button>
+      </div>
+      <div class="mode-row">
+        <button class="mode-card" id="vocab2TypeBtn">
+          <span class="mc-left">
+            <span class="mc-title">Вписать вручную</span>
+            <span class="mc-sub">пиши слово сам, регистр не важен</span>
+            <span class="mc-best" id="bestVocab2Type"></span>
+          </span>
+          <span class="mc-count">17</span>
         </button>
       </div>
     </div>
@@ -309,6 +336,10 @@
       <p class="modal-text">Создай аккаунт, чтобы не потерять свой прогресс.</p>
       <form id="registerForm">
         <div class="auth-field">
+          <label for="registerName">Имя (необязательно)</label>
+          <input type="text" id="registerName" maxlength="40" autocomplete="nickname">
+        </div>
+        <div class="auth-field">
           <label for="registerEmail">Email</label>
           <input type="email" id="registerEmail" required autocomplete="email">
         </div>
@@ -325,6 +356,115 @@
       <p class="modal-text" style="margin:14px 0 0; text-align:center;">
         Уже есть аккаунт? <a href="#" id="registerSwitchToLogin" style="color:var(--accent);">Войти</a>
       </p>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsOverlay" class="modal-overlay hidden">
+    <div class="modal-box wide">
+      <p class="modal-title">Настройки</p>
+
+      <div class="settings-section" id="settingsGuestSection">
+        <p class="settings-label">Аккаунт</p>
+        <p class="modal-text" style="margin:0;">Ты не вошёл в аккаунт — прогресс хранится только в этом браузере. Войди или зарегистрируйся, чтобы он синхронизировался между устройствами.</p>
+      </div>
+
+      <div id="settingsAccountSection">
+        <div class="settings-section">
+          <p class="settings-label">Аккаунт</p>
+          <p class="settings-email" id="settingsEmail"></p>
+          <div class="auth-field">
+            <label for="settingsName">Имя</label>
+            <input type="text" id="settingsName" maxlength="40" autocomplete="nickname" placeholder="Как к тебе обращаться">
+          </div>
+          <button type="button" class="btn-secondary btn-block" id="saveNameBtn">Сохранить имя</button>
+          <p class="settings-msg" id="nameMsg"></p>
+        </div>
+
+        <div class="settings-section">
+          <p class="settings-label">Смена пароля</p>
+          <div class="auth-field">
+            <label for="currentPassword">Текущий пароль</label>
+            <input type="password" id="currentPassword" autocomplete="current-password">
+          </div>
+          <div class="auth-field">
+            <label for="newPassword">Новый пароль</label>
+            <input type="password" id="newPassword" autocomplete="new-password" minlength="6">
+          </div>
+          <button type="button" class="btn-secondary btn-block" id="changePasswordBtn">Сменить пароль</button>
+          <p class="settings-msg" id="passwordMsg"></p>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <p class="settings-label">Тема оформления</p>
+        <div class="segmented" id="setThemeSeg">
+          <button type="button" class="seg-btn" data-value="system">Системная</button>
+          <button type="button" class="seg-btn" data-value="light">Светлая</button>
+          <button type="button" class="seg-btn" data-value="dark">Тёмная</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <p class="settings-label">Время: отображение</p>
+        <div class="segmented" id="setDisplaySeg">
+          <button type="button" class="seg-btn" data-value="clock">Циферблат</button>
+          <button type="button" class="seg-btn" data-value="digits">Цифрами</button>
+        </div>
+        <p class="settings-label" style="margin-top:14px;">Время: формат часов</p>
+        <div class="segmented" id="setFormatSeg">
+          <button type="button" class="seg-btn" data-value="24">24-часовой</button>
+          <button type="button" class="seg-btn" data-value="12">12-часовой</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <p class="settings-label">Помощь</p>
+        <button type="button" class="btn-secondary btn-block" id="replayTourBtn">Пройти тур по сайту заново</button>
+        <p class="settings-msg" id="tourHint"></p>
+      </div>
+
+      <div class="settings-section danger-zone" id="settingsDangerSection" style="border-bottom:none; margin-bottom:8px;">
+        <p class="settings-label">Опасная зона</p>
+        <button type="button" class="btn-secondary btn-danger btn-block" id="openDeleteBtn">Удалить аккаунт</button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="settingsCloseBtn">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE ACCOUNT MODAL -->
+  <div id="deleteOverlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <p class="modal-title">Удалить аккаунт?</p>
+      <p class="modal-text">Это необратимо: аккаунт, рекорды и весь прогресс будут удалены безвозвратно. Для подтверждения введи пароль.</p>
+      <div class="auth-field">
+        <label for="deletePassword">Пароль</label>
+        <input type="password" id="deletePassword" autocomplete="current-password">
+      </div>
+      <p class="auth-error" id="deleteError"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="deleteCancelBtn">Отмена</button>
+        <button type="button" class="btn-primary btn-danger-solid" id="deleteConfirmBtn">Удалить навсегда</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOUR -->
+  <div id="tourLayer" class="tour-layer hidden">
+    <div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-card" id="tourCard" role="dialog" aria-live="polite">
+      <div class="tour-step" id="tourStep"></div>
+      <p class="tour-title" id="tourTitle"></p>
+      <p class="tour-text" id="tourText"></p>
+      <div class="tour-actions">
+        <button type="button" class="tour-skip" id="tourSkip">Пропустить</button>
+        <span class="tour-spacer"></span>
+        <button type="button" class="btn-secondary tour-btn" id="tourBack">Назад</button>
+        <button type="button" class="btn-primary tour-btn" id="tourNext">Далее</button>
+      </div>
     </div>
   </div>
 
