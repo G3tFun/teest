@@ -713,9 +713,18 @@ initAnalyticsIfAvailable();
     ["endless", "бесконечный"], ["useless", "бесполезный"]
   ];
 
+  const VOCAB3 = [
+    ["put up the decorations", "развешивать украшения"], ["do the dusting", "вытирать пыль"],
+    ["do your homework", "делать домашнее задание"], ["make a phone call", "позвонить по телефону"],
+    ["do the gardening", "работать в саду"], ["make tea", "заварить чай"],
+    ["make a special dish", "приготовить особое блюдо"], ["do the washing-up", "мыть посуду"],
+    ["do the shopping", "ходить за покупками"], ["make a cake", "испечь торт"]
+  ];
+
   const VOCAB_SETS = {
     vocab1: { words: VOCAB1, title: "БАЗОВЫЕ СЛОВА 1" },
-    vocab2: { words: VOCAB2, title: "БАЗОВЫЕ СЛОВА 2" }
+    vocab2: { words: VOCAB2, title: "БАЗОВЫЕ СЛОВА 2" },
+    vocab3: { words: VOCAB3, title: "ДОМАШНИЕ ДЕЛА" }
   };
 
   const rnd = (n) => Math.floor(Math.random() * n);
@@ -758,7 +767,7 @@ initAnalyticsIfAvailable();
   const fmtVBest = (b) => "Лучший результат: " + b.score + " / " + b.total;
 
   function renderVocabBests() {
-    [["bestVocabTest", "vocab1_test"], ["bestVocabType", "vocab1_type"], ["bestVocab2Test", "vocab2_test"], ["bestVocab2Type", "vocab2_type"]].forEach(([id, key]) => {
+    [["bestVocabTest", "vocab1_test"], ["bestVocabType", "vocab1_type"], ["bestVocab2Test", "vocab2_test"], ["bestVocab2Type", "vocab2_type"], ["bestVocab3Test", "vocab3_test"], ["bestVocab3Type", "vocab3_type"]].forEach(([id, key]) => {
       const el = document.getElementById(id);
       if (!el) return;
       const b = getBest(key);
@@ -916,6 +925,8 @@ initAnalyticsIfAvailable();
   document.getElementById("vocabTypeBtn").addEventListener("click", () => startVocab("vocab1", "type"));
   document.getElementById("vocab2TestBtn").addEventListener("click", () => startVocab("vocab2", "test"));
   document.getElementById("vocab2TypeBtn").addEventListener("click", () => startVocab("vocab2", "type"));
+  document.getElementById("vocab3TestBtn").addEventListener("click", () => startVocab("vocab3", "test"));
+  document.getElementById("vocab3TypeBtn").addEventListener("click", () => startVocab("vocab3", "type"));
   document.getElementById("vQuitBtn").addEventListener("click", () => { showScreen("start"); renderVocabBests(); });
 
   const confirmOverlay = document.getElementById("confirmOverlay");
@@ -1441,7 +1452,7 @@ initAnalyticsIfAvailable();
     { sel: "#tabLessons .timer-btn", tab: "lessons", title: "Режим на время ⏱",
       text: "Кнопка рядом с карточкой запускает тот же раздел, но с 5 секундами на ответ. Эти прохождения отмечаются отдельно." },
     { sel: "#tabVocab .mode-list", tab: "vocab", title: "Словник: два режима",
-      text: "Тест на значение — выбираешь слово из 4 вариантов. Вписать вручную — пишешь слово сам (регистр не важен). Есть наборы «Базовые слова 1» и «2»." },
+      text: "Тест на значение — выбираешь слово из 4 вариантов. Вписать вручную — пишешь слово сам (регистр не важен). Есть наборы «Базовые слова 1», «2» и «Домашние дела»." },
     { sel: "#slangStartBtn", tab: "vocab", title: "Сленг",
       text: "Сначала короткое объяснение — по 5 слов за раз, потом проверка. Так проще запомнить." },
     { sel: "#openSettingsBtn, #openSettingsBtnUser", tab: "lessons", title: "Настройки ⚙️",
